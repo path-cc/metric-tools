@@ -9,7 +9,8 @@ DIR_URL=${DIR_URL:-https://osdf-director.osg-htc.org/api/v1.0/director_ui/server
 # Comma-separated list of server names to exclude, e.g. EXCLUDE_NAMES="foo,bar"
 # ComputeCanada-Cedar-Cache: we don't run this cache
 # UKI-SCOTGRID-ECDF-STASHCACHE: we don't run this cache
-EXCLUDE_NAMES="ComputeCanada-Cedar-Cache,UKI-SCOTGRID-ECDF-STASHCACHE"
+# FDP_OSDF_ORIGIN: we don't run this origin
+EXCLUDE_NAMES="ComputeCanada-Cedar-Cache,UKI-SCOTGRID-ECDF-STASHCACHE,FDP_OSDF_ORIGIN"
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 curl -fsS "$REG_URL" -o "$tmp/reg.json"
